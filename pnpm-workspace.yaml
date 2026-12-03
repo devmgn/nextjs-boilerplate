@@ -9,6 +9,10 @@ trustPolicyExclude:
   # signed only and has no provenance. It trips no-downgrade because semver@7.x in the same
   # tree has provenance, but the cause is a legacy release of an old major line, not a takeover.
   - semver@6.3.1
+  # solid-js 1.9.x releases published after 2.0.0 are published manually without provenance,
+  # while 2.x uses trusted publishing, so no-downgrade rejects them. A transitive dep via
+  # @tanstack/query-devtools. https://github.com/solidjs/solid/issues/5285
+  - solid-js@1.9.20
 allowBuilds:
   esbuild: true
   lefthook: true
