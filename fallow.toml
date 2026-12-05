@@ -193,4 +193,4 @@ allow = ["api", "types", "utils"]
 [boundaries.coverage]
 # Everything under src/ must belong to a zone, preventing unclassified top-level additions
 requireAllFiles = true
-allowUnmatched = ["tools/**", ".storybook/**", "*.ts"]
+allowUnmatched = ["tools/**", ".storybook/**", "*.config.ts", "vitest.*.ts"]

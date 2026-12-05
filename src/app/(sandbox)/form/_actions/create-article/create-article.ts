@@ -6,7 +6,7 @@ import { createArticle as createArticleApi } from "../../../../../api/openapi/ar
 import { articleSchema } from "../../_lib/article-schema";
 
 /** Result of the create-article action. `null` before submission */
-export type CreateArticleState = { ok: boolean; message: string } | null;
+type CreateArticleState = { ok: boolean; message: string } | null;
 
 // The upstream body may contain internal details, so show a fixed message per status instead
 function toErrorMessage(status: number): string {

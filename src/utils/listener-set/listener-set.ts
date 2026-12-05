@@ -5,7 +5,7 @@
  */
 
 /** Subscribe / notify function pair to embed in an external store. */
-export interface ListenerSet {
+interface ListenerSet {
   /**
    * Registers a listener. Each session is handled independently, even for the
    * same listener reference. The returned unsubscribe is idempotent; calling it
