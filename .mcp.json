@@ -15,10 +15,6 @@
     "playwright": {
       "args": ["-y", "@playwright/mcp@latest"],
       "command": "npx"
-    },
-    "storybook-mcp": {
-      "type": "http",
-      "url": "http://localhost:6006/mcp"
     }
   }
 }

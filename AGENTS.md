@@ -52,6 +52,7 @@ Prefer skill instructions over rules files when they conflict. Always consult th
 - **UI/UX review**: `web-design-guidelines`
 - **React diagnostics**: `react-doctor` (fix-it-now / pre-commit), `improve-react` (codebase-wide audit and plans)
 - **OpenAPI codegen** (`orval.config.ts`, mutator, generated mocks): `orval`
+- **Storybook** (component lookup, stories, story tests, UI review): `component-docs`, `write-stories`, `test-stories`, `ui-review`
 
 ## MCP Tool Usage
 
@@ -60,7 +61,6 @@ Prefer skill instructions over rules files when they conflict. Always consult th
 | **Next.js official docs** | `next-devtools` (`nextjs_docs`, `nextjs_index`, `nextjs_call`) |
 | **Other libraries** (React, TanStack Query, Zod, Tailwind, etc.) | `context7` (`resolve-library-id` → `query-docs`) |
 | **Vitest docs** | `WebFetch` → `https://vitest.dev/llms-full.txt` |
-| **Storybook UI dev** (stories, component docs) | `storybook-mcp` (see `.claude/rules/storybook.md` for full tool list) |
 
 <!-- BEGIN:nextjs-agent-rules -->
 
