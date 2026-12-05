@@ -7,15 +7,7 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-vitest",
-    {
-      name: "@storybook/addon-mcp",
-      options: {
-        toolsets: {
-          dev: true,
-          docs: true,
-        },
-      },
-    },
+    "@storybook/addon-mcp",
     "msw-storybook-addon",
   ],
   framework: {
@@ -24,17 +16,6 @@ const config: StorybookConfig = {
   },
   core: {
     disableTelemetry: true,
-  },
-  typescript: {
-    // Storybook's default babel-based docgen. The more accurate `react-docgen-typescript`
-    // touches TypeScript's JS API (e.g. `ts.sys`) directly, so with typescript@7, a native
-    // implementation without a JS API, `build-storybook` crashes with
-    // `TypeError: Cannot read properties of undefined (reading 'fileExists')`.
-    // Upstream is waiting on the TS 7.1 programmatic API (microsoft/typescript-go#2824,
-    // milestone Post-7.0), so use this until that lands.
-    // The trade-off: `React.ComponentProps<"div">` and `VariantProps<typeof variants>`
-    // cannot be expanded, so the Docs props table is less complete.
-    reactDocgen: "react-docgen",
   },
   staticDirs: ["../public"],
   viteFinal: (viteConfig) => ({

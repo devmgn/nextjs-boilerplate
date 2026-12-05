@@ -72,30 +72,26 @@ Unhandled requests print `[MSW] Warning: intercepted a request without a matchin
 
 ## MCP Integration
 
-`@storybook/addon-mcp` serves the MCP endpoint at `http://localhost:6006/mcp`, registered as `storybook-mcp` in `.mcp.json`. Tools are grouped into toolsets, toggled via `toolsets` in `.storybook/main.ts` (each defaults to `true`).
+`@storybook/addon-mcp` serves the MCP endpoint at `http://localhost:6006/mcp`, registered as `storybook-mcp` in `.mcp.json`. Storybook 11 enables every supported tool automatically based on the project setup (there is no `toolsets` option); restrict tools in the agent's own permissions if needed.
 
-| Toolset | Tool | Purpose |
-| --- | --- | --- |
-| dev | `stories-changed` | Stories affected by local file changes |
-| dev | `stories-find-by-component` | Map component source files to the stories that render them |
-| dev | `get-storybook-story-instructions` | Story authoring and interaction test conventions |
-| dev | `stories-preview` | Render story previews / return preview URLs |
-| dev | `review-create` | Publish a curated review page |
-| docs | `docs-list` | Component index and documentation entries |
-| docs | `docs-show` | Component documentation with props and story samples |
-| docs | `docs-show-story` | A single story with its documentation |
-| test | `test-run` | Run tests for the given stories, including a11y results |
+| Tool | Purpose |
+| --- | --- |
+| `stories-changed` | Stories affected by local file changes |
+| `stories-find-by-component` | Map component source files to the stories that render them |
+| `stories-preview` | Render story previews / return preview URLs |
+| `review-create` | Publish a curated review page |
+| `docs-list` | Component index and documentation entries |
+| `docs-show` | Component documentation with props and story samples |
+| `docs-show-story` | A single story with its documentation |
+| `test-run` | Run tests for the given stories, including a11y results (enabled by `@storybook/addon-vitest`) |
 
-`review-create` is registered for direct MCP clients only when `features.experimentalReview` is on; the `storybook ai` CLI channel gets it by default.
-
-The docs toolset needs a components manifest. `@storybook/nextjs-vite` emits one automatically, so the `features.componentsManifest` flag from the install docs is not required here.
+The docs tools need a components manifest. `@storybook/nextjs-vite` emits one automatically, so the `features.componentsManifest` flag from the install docs is not required here.
 
 ### Workflow
 
 1. **Never hallucinate component properties.** Resolve the component with `docs-list`, then verify every prop via `docs-show`. Never read props from source or type definitions.
-2. Run `get-storybook-story-instructions` before creating or updating stories.
-3. After changing anything that affects how the UI looks, surface it with `stories-preview`. A shared file has no stories of its own — preview the stories of the components that consume it.
-4. Validate with `test-run`. Typecheck and lint do not replace story tests.
+2. After changing anything that affects how the UI looks, surface it with `stories-preview`. A shared file has no stories of its own — preview the stories of the components that consume it.
+3. Validate with `test-run`. Typecheck and lint do not replace story tests.
 
 ## Key Points
 
