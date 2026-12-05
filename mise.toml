@@ -32,4 +32,5 @@ run = [
   "{{vars.skills_add}} vercel-labs/agent-skills --skill {{vars.vercel_skills}}",
   "{{vars.skills_add}} millionco/react-doctor --skill {{vars.react_doctor_skills}}",
   "{{vars.skills_add}} orval-labs/orval --skill orval",
+  "{{vars.skills_add}} storybookjs/skills --skill component-docs write-stories test-stories ui-review storybook-upgrade",
 ]
