@@ -232,8 +232,8 @@ importers:
         specifier: 10.6.0
         version: 10.6.0
       '@next/env':
-        specifier: 16.5.0
-        version: 16.5.0
+        specifier: 16.5.1
+        version: 16.5.1
       '@oxlint/plugins':
         specifier: 1.96.0
         version: 1.96.0
@@ -1069,6 +1069,9 @@ packages:
 
   '@next/env@16.5.0':
     resolution: {integrity: sha512-OjJ76ZNpTqioAHu8DI2MEx5J0hmHwaRHq/rN7KHb0HkjNiryFwvcQ+6hg3WrrFaIBrA7CyyeYm0Sbsy2FQw5uA==}
+
+  '@next/env@16.5.1':
+    resolution: {integrity: sha512-D1m3eyvnEKz7i2HtYrcghprEvR5WGLI1AfVaWRmJzdWy2glqibp9r03UGhdqyR5XVKmLVvn7eABIvDDe622CgA==}
 
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     resolution: {integrity: sha512-eLmNqQUXb15/Rxdax/VJAgumutFqlSs5pcWYFYv/34UXaI9uTaguhBcPCkSlJWzrpmtLhDWR/iF86efmmcglJA==}
@@ -6147,6 +6150,8 @@ snapshots:
 
   '@next/env@16.5.0': {}
 
+  '@next/env@16.5.1': {}
+
   '@next/safe-image-optimization-darwin-arm64@0.0.5':
     optional: true
 
@@ -10309,7 +10314,7 @@ snapshots:
 
   vite-plugin-storybook-nextjs@11.0.2(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@next/env': 16.5.0
+      '@next/env': 16.5.1
       '@rollup/pluginutils': 5.6.0
       magic-string: 0.30.21
       module-alias: 2.3.5
