@@ -30,6 +30,8 @@ function isValueList(
  *   const [theme, toggle] = useToggle(["light", "dark", "system"]);
  *   toggle(); // Next value (inverts if boolean)
  *   toggle("dark"); // Set a specific value
+ *
+ * @returns Tuple of the current value and a toggle function
  */
 export function useToggle(
   initialValue?: boolean
