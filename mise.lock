@@ -50,10 +50,10 @@ checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools."npm:skills"]]
-version = "1.10.1"
-aube = { path = ".mise/locks/npm-skills/1.10.1", digest = "sha256:ba1c271c03579543a79a5f4fe306496018ea6b198ac9827d11584331f124c272" }
+version = "1.11.0"
+aube = { path = ".mise/locks/npm-skills/1.11.0", digest = "sha256:61dbbe263097ae426a8b23ac7272180c590dfb4cd28a966b596356e251ecefd1" }
 backend = "npm:skills"
-specifiers = ["1.10.1"]
+specifiers = ["1.11.0"]
 
 [[tools.pnpm]]
 version = "12.30.0"
