@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId, useRef } from "react";
 import { expect, userEvent } from "storybook/test";
 import { useSessionStorage } from "./use-session-storage";
+import preview from "../../../../.storybook/preview";
 import { Button } from "../../../components/button";
 import { Input } from "../../../components/form/input";
 
@@ -43,19 +43,15 @@ function UseSessionStorageDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseSessionStorageDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof UseSessionStorageDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const [currentValue, newValueInput] = canvas.getAllByRole("textbox");
     await expect(currentValue).toHaveValue("null");
@@ -70,4 +66,4 @@ export const Default: Story = {
     await userEvent.click(removeButton);
     await expect(currentValue).toHaveValue("null");
   },
-};
+});

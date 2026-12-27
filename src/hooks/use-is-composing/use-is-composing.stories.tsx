@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useEffect, useId, useRef, useState } from "react";
 import { useIsComposing } from "./use-is-composing";
+import preview from "../../../.storybook/preview";
 import { Input } from "../../components/form/input";
 
 interface LogEntry {
@@ -190,14 +190,10 @@ function UseIsComposingDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseIsComposingDemo,
   tags: ["!manifest"],
   parameters: { layout: "centered" },
-} satisfies Meta<typeof UseIsComposingDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

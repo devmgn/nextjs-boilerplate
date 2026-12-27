@@ -1,41 +1,37 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { Input } from "./input";
+import preview from "../../../../.storybook/preview";
 
-const meta = {
+const meta = preview.meta({
   component: Input,
   args: {
     placeholder: "テキストを入力",
   },
-} satisfies Meta<typeof Input>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof Input>;
-
-export const Default: Story = {};
-
-export const WithValue: Story = {
+export const WithValue = meta.story({
   args: { defaultValue: "サンプルテキスト" },
-};
+});
 
-export const ErrorState: Story = {
+export const ErrorState = meta.story({
   args: { isError: true, defaultValue: "エラー状態" },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true, defaultValue: "無効な入力" },
-};
+});
 
-export const TypeTest: Story = {
+export const TypeTest = meta.story({
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox");
     await userEvent.type(input, "テスト入力");
     await expect(input).toHaveValue("テスト入力");
   },
-};
+});
 
-export const FocusTest: Story = {
+export const FocusTest = meta.story({
   args: {
     onFocus: fn<React.FocusEventHandler<HTMLInputElement>>(),
     onBlur: fn<React.FocusEventHandler<HTMLInputElement>>(),
@@ -47,4 +43,4 @@ export const FocusTest: Story = {
     await userEvent.tab();
     await expect(args.onBlur).toHaveBeenCalled();
   },
-};
+});

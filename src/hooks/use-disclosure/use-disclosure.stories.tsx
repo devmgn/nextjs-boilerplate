@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId } from "react";
 import { expect, userEvent } from "storybook/test";
 import { useDisclosure } from "./use-disclosure";
+import preview from "../../../.storybook/preview";
 import { Button } from "../../components/button";
 import { Input } from "../../components/form/input";
 
@@ -22,21 +22,17 @@ function UseDisclosureDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseDisclosureDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof UseDisclosureDemo>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const InteractionTest: Story = {
+export const InteractionTest = meta.story({
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox");
     await expect(input).toHaveValue("false");
@@ -53,4 +49,4 @@ export const InteractionTest: Story = {
     await userEvent.click(toggleButton);
     await expect(input).toHaveValue("false");
   },
-};
+});

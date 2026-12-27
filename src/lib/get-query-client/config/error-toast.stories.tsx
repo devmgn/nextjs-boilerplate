@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { expect, screen, waitFor } from "storybook/test";
+import preview from "../../../../.storybook/preview";
 import { Button } from "../../../components/button";
 
 const ERROR_MESSAGE = "サーバーエラーが発生しました";
@@ -34,7 +34,7 @@ function ErrorToastDemo(props: { skipToast?: boolean }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: ErrorToastDemo,
   tags: ["!manifest"],
   parameters: {
@@ -53,13 +53,9 @@ const meta = {
       await expect(screen.queryByText(ERROR_MESSAGE)).not.toBeInTheDocument();
     });
   },
-} satisfies Meta<typeof ErrorToastDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ErrorToastDemo>;
-
-export const Default: Story = {
+export const Default = meta.story({
   tags: ["!manifest"],
   play: async ({ canvas }) => {
     canvas.getByRole("button", { name: "エラー発生" }).click();
@@ -68,9 +64,9 @@ export const Default: Story = {
       await expect(screen.getByText(ERROR_MESSAGE)).toBeVisible();
     });
   },
-};
+});
 
-export const SkipToast: Story = {
+export const SkipToast = meta.story({
   args: { skipToast: true },
   play: async ({ canvas }) => {
     canvas.getByRole("button", { name: "エラー発生 (トースト抑制)" }).click();
@@ -79,4 +75,4 @@ export const SkipToast: Story = {
     await expect(await canvas.findByText(ERROR_STATE_LABEL)).toBeVisible();
     await expect(screen.queryByText(ERROR_MESSAGE)).not.toBeInTheDocument();
   },
-};
+});

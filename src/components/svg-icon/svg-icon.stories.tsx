@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { FaceIcon } from "@radix-ui/react-icons";
 import { expect, fn, userEvent } from "storybook/test";
 import { SvgIcon } from "./svg-icon";
+import preview from "../../../.storybook/preview";
 
-const meta = {
+const meta = preview.meta({
   component: SvgIcon,
   args: {
     icon: FaceIcon,
@@ -17,40 +17,36 @@ const meta = {
       control: { type: "inline-radio" },
     },
   },
-} satisfies Meta<typeof SvgIcon>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof SvgIcon>;
-
-export const Default: Story = {};
-
-export const ExtraSmall: Story = {
+export const ExtraSmall = meta.story({
   args: { size: "xs" },
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   args: { size: "sm" },
-};
+});
 
-export const Large: Story = {
+export const Large = meta.story({
   args: { size: "lg" },
-};
+});
 
-export const ExtraLarge: Story = {
+export const ExtraLarge = meta.story({
   args: { size: "xl" },
-};
+});
 
-export const Decorative: Story = {
+export const Decorative = meta.story({
   // Without a label, the icon is treated as decorative (aria-hidden).
   render: (args) => <SvgIcon icon={args.icon} size={args.size} />,
   play: async ({ canvasElement }) => {
     const icon = canvasElement.querySelector("svg");
     await expect(icon).toHaveAttribute("aria-hidden", "true");
   },
-};
+});
 
-export const ClickTest: Story = {
+export const ClickTest = meta.story({
   play: async ({ args, canvas }) => {
     const icon = canvas.getByRole("img", { name: "Face icon" });
     await userEvent.click(icon);
@@ -58,4 +54,4 @@ export const ClickTest: Story = {
     await expect(icon).toHaveAttribute("aria-hidden", "false");
     await expect(icon).toHaveAttribute("focusable", "false");
   },
-};
+});
