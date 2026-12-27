@@ -10,7 +10,7 @@ paths:
 
 - Worker directory: `./public`
 - Vitest: shared `setupServer()` in `src/mocks/server.ts`
-- Storybook: `mswLoader` in `.storybook/preview.tsx` (NOT `setupWorker()`)
+- Storybook: `addonMsw()` in the `addons` of `.storybook/preview.tsx` (NOT `setupWorker()`)
 - Test isolation: `server.resetHandlers()` runs in `afterEach` automatically
 
 ## Fixtures (Orval)

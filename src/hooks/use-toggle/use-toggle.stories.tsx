@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId } from "react";
 import { expect, userEvent } from "storybook/test";
 import { useToggle } from "./use-toggle";
+import preview from "../../../.storybook/preview";
 import { Button } from "../../components/button";
 import { Input } from "../../components/form/input";
 
@@ -82,19 +82,15 @@ function ThemeToggleDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: BooleanToggleDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof BooleanToggleDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const BooleanMode: Story = {
+export const BooleanMode = meta.story({
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox");
     await expect(input).toHaveValue("false");
@@ -109,9 +105,9 @@ export const BooleanMode: Story = {
     await userEvent.click(toggleToTrueBtn);
     await expect(input).toHaveValue("true");
   },
-};
+});
 
-export const ArrayMode: Story = {
+export const ArrayMode = meta.story({
   render: () => <ThemeToggleDemo />,
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox");
@@ -133,4 +129,4 @@ export const ArrayMode: Story = {
     await userEvent.click(toggleToLightBtn);
     await expect(input).toHaveValue("light");
   },
-};
+});

@@ -1,7 +1,7 @@
-import type { StorybookConfig } from "@storybook/nextjs-vite";
+import { defineMain } from "@storybook/nextjs-vite/node";
 import tailwindcss from "@tailwindcss/vite";
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
     "@storybook/addon-a11y",
@@ -21,6 +21,4 @@ const config: StorybookConfig = {
     ...viteConfig,
     plugins: [...(viteConfig.plugins ?? []), tailwindcss()],
   }),
-};
-
-export default config;
+});

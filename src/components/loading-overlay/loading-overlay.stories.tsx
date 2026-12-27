@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, screen, waitFor } from "storybook/test";
 import { LoadingOverlay, LoadingScreen, loading } from ".";
+import preview from "../../../.storybook/preview";
 import { delay } from "../../utils/delay";
 import { Button } from "../button";
 
-const meta = {
+const meta = preview.meta({
   component: LoadingOverlay,
   parameters: {
     docs: { story: { inline: false } },
@@ -44,11 +44,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof LoadingOverlay>;
-
-export default meta;
-
-type Story = StoryObj<typeof LoadingOverlay>;
+});
 
 async function waitForOverlayClosed(): Promise<void> {
   await waitFor(async () => {
@@ -68,17 +64,17 @@ function getDialog(): HTMLElement {
  * Shows the initial (hidden) state; try the behavior manually with the
  * decorator's Show/Hide buttons.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: () => {
     loading.reset();
   },
-};
+});
 
 /**
  * Minimal show → hide pair verifying visibility and the Dialog's accessible
  * name (DialogTitle).
  */
-export const Shown: Story = {
+export const Shown = meta.story({
   play: async () => {
     loading.reset();
     loading.show();
@@ -89,13 +85,13 @@ export const Shown: Story = {
     loading.hide();
     await waitForOverlayClosed();
   },
-};
+});
 
 /**
  * Reference counting: after two shows, one hide keeps it visible and a second
  * hide closes it.
  */
-export const RefCounted: Story = {
+export const RefCounted = meta.story({
   play: async () => {
     loading.reset();
     loading.show();
@@ -112,13 +108,13 @@ export const RefCounted: Story = {
     loading.hide();
     await waitForOverlayClosed();
   },
-};
+});
 
 /**
  * Verifies that Loading.promise(p) pairs show/hide and passes through the
  * original promise's resolved value.
  */
-export const PromiseResolved: Story = {
+export const PromiseResolved = meta.story({
   play: async () => {
     loading.reset();
 
@@ -136,13 +132,13 @@ export const PromiseResolved: Story = {
     await expect(result).toBe("done");
     await waitForOverlayClosed();
   },
-};
+});
 
 /**
  * Verifies that reset() drops the counter to 0 and closes immediately, even
  * when it has stacked up.
  */
-export const ResetDuringShow: Story = {
+export const ResetDuringShow = meta.story({
   play: async () => {
     loading.reset();
     loading.show();
@@ -154,13 +150,13 @@ export const ResetDuringShow: Story = {
     loading.reset();
     await waitForOverlayClosed();
   },
-};
+});
 
 /**
  * Declarative API: LoadingScreen stays visible while mounted (for Suspense
  * fallbacks).
  */
-export const Declarative: StoryObj<typeof LoadingScreen> = {
+export const Declarative = meta.story({
   render: () => <LoadingScreen />,
   play: async () => {
     await waitFor(async () => {
@@ -168,4 +164,4 @@ export const Declarative: StoryObj<typeof LoadingScreen> = {
     });
     await expect(getDialog()).toHaveAccessibleName("Loading");
   },
-};
+});

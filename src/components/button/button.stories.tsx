@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { Button } from "./button";
+import preview from "../../../.storybook/preview";
 
-const meta = {
+const meta = preview.meta({
   component: Button,
   args: {
     children: "Button",
@@ -25,62 +25,58 @@ const meta = {
       control: { type: "inline-radio" },
     },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof Button>;
-
-export const Default: Story = {};
-
-export const Destructive: Story = {
+export const Destructive = meta.story({
   args: { variant: "destructive" },
-};
+});
 
-export const Outline: Story = {
+export const Outline = meta.story({
   args: { variant: "outline" },
-};
+});
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: { variant: "secondary" },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: { variant: "ghost" },
-};
+});
 
-export const Link: Story = {
+export const Link = meta.story({
   args: { variant: "link" },
-};
+});
 
-export const SmallSize: Story = {
+export const SmallSize = meta.story({
   args: { size: "sm" },
-};
+});
 
-export const LargeSize: Story = {
+export const LargeSize = meta.story({
   args: { size: "lg" },
-};
+});
 
-export const IconSize: Story = {
+export const IconSize = meta.story({
   args: { size: "icon", children: "✕" },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
-};
+});
 
-export const ClickTest: Story = {
+export const ClickTest = meta.story({
   play: async ({ args, canvas }) => {
     await userEvent.click(canvas.getByRole("button"));
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
-};
+});
 
-export const DisabledClickTest: Story = {
+export const DisabledClickTest = meta.story({
   args: { disabled: true },
   play: async ({ args, canvas }) => {
     const button = canvas.getByRole("button");
     await expect(button).toBeDisabled();
     await expect(args.onClick).not.toHaveBeenCalled();
   },
-};
+});

@@ -1,29 +1,25 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 import { Field } from "./field";
+import preview from "../../../../.storybook/preview";
 import { Input } from "../input";
 
-const meta = {
+const meta = preview.meta({
   component: Field,
   args: {
     render: (props) => <Input {...props} />,
     label: "フィールドラベル",
   },
-} satisfies Meta<typeof Field>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Field>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const label = canvas.getByText("フィールドラベル");
     const input = canvas.getByRole("textbox");
     await expect(label).toHaveAttribute("for", input.id);
   },
-};
+});
 
-export const WithErrorMessage: Story = {
+export const WithErrorMessage = meta.story({
   args: {
     errorMessage: "この項目は必須です。",
   },
@@ -34,9 +30,9 @@ export const WithErrorMessage: Story = {
     const input = canvas.getByRole("textbox");
     await expect(input).toHaveClass("text-destructive");
   },
-};
+});
 
-export const WithDisabledInput: Story = {
+export const WithDisabledInput = meta.story({
   args: {
     render: (props) => <Input {...props} disabled />,
   },
@@ -44,9 +40,9 @@ export const WithDisabledInput: Story = {
     const input = canvas.getByRole("textbox");
     await expect(input).toBeDisabled();
   },
-};
+});
 
-export const WithoutLabel: Story = {
+export const WithoutLabel = meta.story({
   // Case without a label.
   render: () => (
     <Field
@@ -57,4 +53,4 @@ export const WithoutLabel: Story = {
     const input = canvas.getByRole("textbox");
     await expect(input).not.toHaveAttribute("id");
   },
-};
+});

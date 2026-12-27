@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId, useState } from "react";
 import { useDebouncedInput } from "./use-debounced-input";
+import preview from "../../../.storybook/preview";
 import { Input } from "../../components/form/input";
 
 function UseDebouncedInputDemo() {
@@ -33,20 +33,16 @@ function UseDebouncedInputDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseDebouncedInputDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof UseDebouncedInputDemo>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * IME-aware debounced input. Intermediate input during composition is not
  * forwarded; it applies immediately on commit.
  */
-export const Default: Story = {};
+export const Default = meta.story();

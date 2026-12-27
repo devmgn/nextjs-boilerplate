@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId, useState } from "react";
 import { useMediaQuery } from "./use-media-query";
+import preview from "../../../.storybook/preview";
 import { Input } from "../../components/form/input";
 import { isValueOf } from "../../utils/is/is-value-of";
 
@@ -56,16 +56,12 @@ function UseMediaQueryDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseMediaQueryDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof UseMediaQueryDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

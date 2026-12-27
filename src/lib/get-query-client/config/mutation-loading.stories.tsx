@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useMutation } from "@tanstack/react-query";
 import { expect, screen, waitFor } from "storybook/test";
+import preview from "../../../../.storybook/preview";
 import { Button } from "../../../components/button";
 import { LoadingOverlay, loading } from "../../../components/loading-overlay";
 import { delay } from "../../../utils/delay";
@@ -32,7 +32,7 @@ function MutationLoadingDemo(props: { skipLoading?: boolean }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: MutationLoadingDemo,
   tags: ["!manifest"],
   parameters: {
@@ -46,13 +46,9 @@ const meta = {
       control: { type: "boolean" },
     },
   },
-} satisfies Meta<typeof MutationLoadingDemo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MutationLoadingDemo>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     loading.reset();
     canvas.getByRole("button").click();
@@ -65,9 +61,9 @@ export const Default: Story = {
       await expect(screen.queryByRole("status")).toBeNull();
     });
   },
-};
+});
 
-export const SkipLoading: Story = {
+export const SkipLoading = meta.story({
   args: { skipLoading: true },
   play: async ({ canvas }) => {
     loading.reset();
@@ -75,4 +71,4 @@ export const SkipLoading: Story = {
     // No Spinner appears for a mutation with skipLoading: true
     await expect(screen.queryByRole("status")).toBeNull();
   },
-};
+});

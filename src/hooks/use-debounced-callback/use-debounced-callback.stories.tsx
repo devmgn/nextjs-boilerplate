@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useId, useState } from "react";
 import { useDebouncedCallback } from "./use-debounced-callback";
+import preview from "../../../.storybook/preview";
 import { Input } from "../../components/form/input";
 
 /**
@@ -70,26 +70,22 @@ function UseDebouncedCallbackDemo() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: UseDebouncedCallbackDemo,
   tags: ["!manifest"],
   parameters: {
     layout: "centered",
   },
-} satisfies Meta<typeof UseDebouncedCallbackDemo>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Plain debounce demo: result updates once delay has elapsed after input stops. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /**
  * IME-aware demo. Intermediate input during composition is not forwarded to
  * debounce; on commit (compositionEnd) it is flushed immediately.
  */
-export const WithIme: Story = {
+export const WithIme = meta.story({
   render: () => {
     const [delayTime, setDelayTime] = useState(250);
     const [result, setResult] = useState("");
@@ -125,4 +121,4 @@ export const WithIme: Story = {
       </DemoShell>
     );
   },
-};
+});

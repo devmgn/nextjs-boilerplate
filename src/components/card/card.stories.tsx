@@ -1,16 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Card } from "./card";
+import preview from "../../../.storybook/preview";
 
-const meta = {
+const meta = preview.meta({
   component: Card,
   args: {
     children: "カードコンテンツ",
     style: { padding: "1rem" },
   },
-} satisfies Meta<typeof Card>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Card>;
-
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { HttpResponse, http } from "msw";
 import { expect, within } from "storybook/test";
 import { ArticleList } from "./article-list";
+import preview from "../../../../../../.storybook/preview";
 import { getGetArticlesUrl } from "../../../../../api/openapi/articles/articles";
 import {
   defineFixtures,
@@ -12,12 +12,12 @@ import { createFixtureHandler } from "../../../../../mocks/fixture-handler";
 // Default article list response. Fields not overridden get seeded faker data per route
 const fixtures = defineFixtures({ "GET /api/articles": {} });
 
-const meta = {
+const meta = preview.meta({
   component: ArticleList,
   args: { params: { limit: 10 } },
   parameters: {
     docs: {
-      story: { inline: false, iframeHeight: 400 },
+      story: { inline: false, iframeHeight: "400px" },
     },
   },
   // The meta beforeEach runs before the story beforeEach, so the story's
@@ -25,13 +25,9 @@ const meta = {
   beforeEach({ msw }) {
     msw.use(createFixtureHandler(fixtures));
   },
-} satisfies Meta<typeof ArticleList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   async play({ canvas }) {
     await expect(
       await canvas.findByRole("heading", { name: /^Articles \(\d+\)$/u })
@@ -42,9 +38,9 @@ export const Default: Story = {
       0
     );
   },
-};
+});
 
-export const ServerError: Story = {
+export const ServerError = meta.story({
   beforeEach({ msw }) {
     msw.use(
       createFixtureHandler(
@@ -56,16 +52,16 @@ export const ServerError: Story = {
       )
     );
   },
-};
+});
 
 // Network errors are not spec responses and can't be expressed with fixtures, so use a raw handler
-export const NetworkError: Story = {
+export const NetworkError = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get(getGetArticlesUrl(), () => HttpResponse.error()));
   },
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   beforeEach({ msw }) {
     msw.use(
       createFixtureHandler(
@@ -82,4 +78,4 @@ export const Empty: Story = {
     const list = canvas.getByRole("list", { name: "Articles" });
     await expect(within(list).queryAllByRole("listitem")).toHaveLength(0);
   },
-};
+});

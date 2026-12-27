@@ -1,18 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Spinner } from "./spinner";
+import preview from "../../../.storybook/preview";
 
-const meta = {
+const meta = preview.meta({
   component: Spinner,
   args: {
     showTrack: true,
   },
-} satisfies Meta<typeof Spinner>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Spinner>;
-
-export const PresetSizes: Story = {
+export const PresetSizes = meta.story({
   args: {
     size: "md",
   },
@@ -22,9 +18,9 @@ export const PresetSizes: Story = {
       options: ["sm", "md", "lg", "xl"],
     },
   },
-};
+});
 
-export const CustomSize: Story = {
+export const CustomSize = meta.story({
   args: {
     size: 36,
   },
@@ -33,4 +29,4 @@ export const CustomSize: Story = {
       control: { type: "number", min: 12, max: 128, step: 4 },
     },
   },
-};
+});

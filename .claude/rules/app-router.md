@@ -7,7 +7,7 @@ paths:
 
 ## Convention Files
 
-Next.js convention files are the only files that sit flat in a route directory (everything else follows `directory-structure.md`) and the only non-story files allowed a default export:
+Next.js convention files are the only files that sit flat in a route directory (everything else follows `directory-structure.md`) and the only files under `src/` allowed a default export:
 
 `page.tsx`, `layout.tsx`, `template.tsx`, `default.tsx`, `loading.tsx`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `global-not-found.tsx`, `forbidden.tsx`, `unauthorized.tsx`, `route.ts`, `sitemap.ts`
 
