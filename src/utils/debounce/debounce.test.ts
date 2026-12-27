@@ -3,6 +3,7 @@ import { debounce } from "./debounce";
 
 describe(debounce, () => {
   beforeEach(() => vi.useFakeTimers());
+
   afterEach(() => vi.useRealTimers());
 
   describe("basic behavior (trailing)", () => {
@@ -13,9 +14,11 @@ describe(debounce, () => {
       debounced();
       debounced();
       debounced();
+
       expect(fn).not.toHaveBeenCalled();
 
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledOnce();
     });
 
@@ -28,6 +31,7 @@ describe(debounce, () => {
       debounced("c");
 
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledExactlyOnceWith("c");
     });
 
@@ -38,13 +42,16 @@ describe(debounce, () => {
       // 80ms + 80ms spans the 100ms wait, but the timer reset prevents firing; it fires after the remaining 20ms
       debounced();
       vi.advanceTimersByTime(80);
+
       expect(fn).not.toHaveBeenCalled();
 
       debounced();
       vi.advanceTimersByTime(80);
+
       expect(fn).not.toHaveBeenCalled();
 
       vi.advanceTimersByTime(20);
+
       expect(fn).toHaveBeenCalledOnce();
     });
 
@@ -64,10 +71,12 @@ describe(debounce, () => {
 
       debounced("first");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledExactlyOnceWith("first");
 
       debounced("second");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledTimes(2);
       expect(fn).toHaveBeenNthCalledWith(2, "second");
     });
@@ -79,9 +88,11 @@ describe(debounce, () => {
       const debounced = debounce(fn, 0);
 
       debounced("zero");
+
       expect(fn).not.toHaveBeenCalled();
 
       vi.advanceTimersByTime(0);
+
       expect(fn).toHaveBeenCalledExactlyOnceWith("zero");
     });
   });
@@ -149,10 +160,12 @@ describe(debounce, () => {
 
       debounced("first");
       debounced.flush();
+
       expect(fn).toHaveBeenCalledOnce();
 
       debounced("second");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledTimes(2);
       expect(fn).toHaveBeenNthCalledWith(2, "second");
     });
@@ -206,6 +219,7 @@ describe(debounce, () => {
       const fn = vi.fn<(x: string) => void>();
       const debounced = debounce(fn, 100);
       const expectedBefore = setup(debounced, fn);
+
       expect(fn).toHaveBeenCalledTimes(expectedBefore);
 
       expect(() => {
@@ -233,10 +247,12 @@ describe(debounce, () => {
 
       debounced("a");
       vi.advanceTimersByTime(100);
+
       expect(calls).toStrictEqual(["a"]);
 
       // The "re-entry" scheduled by the reentrant call fires in the next cycle
       vi.advanceTimersByTime(100);
+
       expect(calls).toStrictEqual(["a", "re-entry"]);
     });
   });
@@ -250,12 +266,14 @@ describe(debounce, () => {
       const debounced = debounce(fn, 100);
 
       debounced("a");
+
       expect(() => {
         vi.advanceTimersByTime(100);
       }).toThrow("boom");
 
       debounced("b");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledTimes(2);
       expect(fn).toHaveBeenNthCalledWith(2, "b");
     });
@@ -280,9 +298,11 @@ describe(debounce, () => {
 
       debounced("a");
       debounced("b");
+
       expect(fn).not.toHaveBeenCalled();
 
       vi.advanceTimersByTime(0);
+
       expect(fn).toHaveBeenCalledExactlyOnceWith("b");
     });
 
@@ -302,6 +322,7 @@ describe(debounce, () => {
       });
 
       debounced("a");
+
       expect(() => {
         vi.advanceTimersByTime(100);
       }).not.toThrow();
@@ -309,6 +330,7 @@ describe(debounce, () => {
 
       // No pending timer remains either
       vi.advanceTimersByTime(100);
+
       expect(calls).toStrictEqual(["a"]);
     });
 
@@ -319,10 +341,12 @@ describe(debounce, () => {
       fn.mockImplementationOnce(() => {
         // Verify that cancelling itself during the first run is safe
         expect(fn).toHaveBeenCalledOnce();
+
         debounced.cancel();
       });
 
       debounced("a");
+
       expect(() => {
         vi.advanceTimersByTime(100);
       }).not.toThrow();
@@ -330,6 +354,7 @@ describe(debounce, () => {
 
       debounced("b");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledTimes(2);
       expect(fn).toHaveBeenNthCalledWith(2, "b");
     });
@@ -342,6 +367,7 @@ describe(debounce, () => {
       const debounced = debounce(fn, 100);
 
       debounced("a");
+
       expect(() => {
         debounced.flush();
       }).toThrow("boom");
@@ -349,6 +375,7 @@ describe(debounce, () => {
       // State stays intact after the error and the next cycle works
       debounced("b");
       vi.advanceTimersByTime(100);
+
       expect(fn).toHaveBeenCalledTimes(2);
       expect(fn).toHaveBeenNthCalledWith(2, "b");
     });

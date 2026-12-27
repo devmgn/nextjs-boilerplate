@@ -71,6 +71,7 @@ describe(useWebStorage, () => {
   it("returns null when unset in the store", () => {
     const store = createMockStore();
     const { result } = renderHook(() => useWebStorage(store, uniqueKey()));
+
     expect(result.current[0]).toBeNull();
   });
 
@@ -79,6 +80,7 @@ describe(useWebStorage, () => {
     const key = uniqueKey();
     store.write(key, "stored");
     const { result } = renderHook(() => useWebStorage(store, key));
+
     expect(result.current[0]).toBe("stored");
     expect(store.read).toHaveBeenCalledWith(key);
   });
@@ -174,6 +176,7 @@ describe(useWebStorage, () => {
     const { unmount } = renderHook(() => useWebStorage(store, key));
 
     expect(store.__listeners.size).toBe(1);
+
     const [subscribeResult] = vi.mocked(store.subscribe).mock.results;
 
     if (subscribeResult?.type !== "return") {

@@ -17,9 +17,11 @@ describe("loadingStore (singleton)", () => {
 
   it("becomes true on show() and false again on hide()", () => {
     loadingStore.show();
+
     expect(loadingStore.getSnapshot()).toBeTruthy();
 
     loadingStore.hide();
+
     expect(loadingStore.getSnapshot()).toBeFalsy();
   });
 
@@ -27,6 +29,7 @@ describe("loadingStore (singleton)", () => {
     // Pins the assumption that SSR renders no loading UI and getSnapshot takes over
     // after subscribe runs in the client's useEffect.
     loadingStore.show();
+
     expect(loadingStore.getSnapshot()).toBeTruthy();
     expect(loadingStore.getServerSnapshot()).toBeFalsy();
   });
@@ -41,12 +44,15 @@ describe("createLoadingStore", () => {
       store.show();
 
       store.hide();
+
       expect(store.getSnapshot()).toBeTruthy();
 
       store.hide();
+
       expect(store.getSnapshot()).toBeTruthy();
 
       store.hide();
+
       expect(store.getSnapshot()).toBeFalsy();
     });
 
@@ -60,6 +66,7 @@ describe("createLoadingStore", () => {
 
       expect(store.getSnapshot()).toBeFalsy();
       expect(listener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
   });
@@ -70,9 +77,11 @@ describe("createLoadingStore", () => {
       store.show();
       store.show();
       store.show();
+
       expect(store.getSnapshot()).toBeTruthy();
 
       store.reset();
+
       expect(store.getSnapshot()).toBeFalsy();
     });
 
@@ -84,6 +93,7 @@ describe("createLoadingStore", () => {
       store.reset();
 
       expect(listener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
   });
@@ -95,9 +105,11 @@ describe("createLoadingStore", () => {
       const unsubscribe = store.subscribe(listener);
 
       store.show();
+
       expect(listener).toHaveBeenCalledOnce();
 
       store.hide();
+
       expect(listener).toHaveBeenCalledTimes(2);
 
       unsubscribe();
@@ -110,6 +122,7 @@ describe("createLoadingStore", () => {
       unsubscribe();
 
       store.show();
+
       expect(listener).not.toHaveBeenCalled();
     });
 
@@ -196,6 +209,7 @@ describe("createLoadingStore", () => {
       unsubscribe();
 
       store.show();
+
       expect(listener).not.toHaveBeenCalled();
     });
 
@@ -213,10 +227,12 @@ describe("createLoadingStore", () => {
       const uEarly = store.subscribe(early);
 
       store.show();
+
       expect(early).toHaveBeenCalledOnce();
       expect(late).not.toHaveBeenCalled();
 
       store.hide();
+
       expect(late).toHaveBeenCalledOnce();
 
       uEarly();
@@ -235,6 +251,7 @@ describe("createLoadingStore", () => {
       store.hide();
 
       expect(log).toStrictEqual([true, false]);
+
       unsub();
     });
 
@@ -276,6 +293,7 @@ describe("createLoadingStore", () => {
     it("shows as soon as the promise is passed", () => {
       const store = createLoadingStore();
       const pending = store.promise(Promise.withResolvers<undefined>().promise);
+
       expect(store.getSnapshot()).toBeTruthy();
       expect(pending).toBeInstanceOf(Promise);
     });
@@ -300,11 +318,13 @@ describe("createLoadingStore", () => {
       // resolve of Promise.withResolvers<undefined> requires an argument
       taskA.resolve(undefined);
       await a;
+
       expect(store.getSnapshot()).toBeTruthy();
 
       // resolve of Promise.withResolvers<undefined> requires an argument
       taskB.resolve(undefined);
       await b;
+
       expect(store.getSnapshot()).toBeFalsy();
     });
 

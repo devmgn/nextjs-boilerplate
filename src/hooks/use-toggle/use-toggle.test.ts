@@ -7,16 +7,19 @@ describe(useToggle, () => {
     it("defaults to false with no arguments", () => {
       const { result } = renderHook(() => useToggle());
       const [value] = result.current;
+
       expect(value).toBeFalsy();
     });
 
     it("starts as true when the initial value is true", () => {
       const { result } = renderHook(() => useToggle(true));
+
       expect(result.current[0]).toBeTruthy();
     });
 
     it("starts as false when the initial value is explicitly false", () => {
       const { result } = renderHook(() => useToggle(false));
+
       expect(result.current[0]).toBeFalsy();
     });
 
@@ -25,10 +28,13 @@ describe(useToggle, () => {
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBeTruthy();
+
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBeFalsy();
     });
 
@@ -37,14 +43,19 @@ describe(useToggle, () => {
       act(() => {
         result.current[1](true);
       });
+
       expect(result.current[0]).toBeTruthy();
+
       act(() => {
         result.current[1](true);
       });
+
       expect(result.current[0]).toBeTruthy();
+
       act(() => {
         result.current[1](false);
       });
+
       expect(result.current[0]).toBeFalsy();
     });
   });
@@ -64,9 +75,11 @@ describe(useToggle, () => {
       );
 
       expect(result.current[0]).toBe("dark");
+
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBe("system");
     });
 
@@ -78,10 +91,13 @@ describe(useToggle, () => {
       act(() => {
         result.current[1]("dark");
       });
+
       expect(result.current[0]).toBe("dark");
+
       act(() => {
         result.current[1]("system");
       });
+
       expect(result.current[0]).toBe("system");
     });
 
@@ -93,10 +109,13 @@ describe(useToggle, () => {
       act(() => {
         result.current[1]("dark");
       });
+
       expect(result.current[0]).toBe("dark");
+
       act(() => {
         result.current[1]("dark");
       });
+
       expect(result.current[0]).toBe("dark");
     });
 
@@ -111,6 +130,7 @@ describe(useToggle, () => {
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBe("system");
     });
 
@@ -122,14 +142,19 @@ describe(useToggle, () => {
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBe("dark");
+
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBe("system");
+
       act(() => {
         result.current[1]();
       });
+
       expect(result.current[0]).toBe("light");
     });
   });
@@ -137,6 +162,7 @@ describe(useToggle, () => {
   describe("invalid arguments", () => {
     it("throws when an empty array is passed", () => {
       vi.spyOn(console, "error").mockImplementation(() => {});
+
       expect(() => renderHook(() => useToggle([]))).toThrow(
         /must be a non-empty array/u
       );
@@ -144,6 +170,7 @@ describe(useToggle, () => {
 
     it("throws when initialValue is not in the array", () => {
       vi.spyOn(console, "error").mockImplementation(() => {});
+
       expect(() =>
         renderHook(() => useToggle<string>(["light", "dark"], "system"))
       ).toThrow(/initialValue must be one of the values/u);

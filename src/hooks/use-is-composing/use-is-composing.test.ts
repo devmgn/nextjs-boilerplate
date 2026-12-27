@@ -19,16 +19,19 @@ describe(useIsComposing, () => {
   describe("basic behavior", () => {
     it("re-renders with true on compositionstart and false on compositionend", () => {
       const { result } = renderHook(() => useIsComposing());
+
       expect(result.current).toBeFalsy();
 
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toBeTruthy();
 
       act(() => {
         dispatchComposition("compositionend");
       });
+
       expect(result.current).toBeFalsy();
     });
 
@@ -43,11 +46,13 @@ describe(useIsComposing, () => {
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toStrictEqual({ capture: true, bubble: true });
 
       act(() => {
         dispatchComposition("compositionend");
       });
+
       expect(result.current).toStrictEqual({ capture: false, bubble: false });
     });
   });
@@ -85,21 +90,25 @@ describe(useIsComposing, () => {
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toBeTruthy();
 
       // Switching capture to bubble resets composing as the capture store loses its last subscriber,
       // and the newly subscribed bubble store also starts at false, so the result is false
       rerender({ capture: false });
+
       expect(result.current).toBeFalsy();
 
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toBeTruthy();
 
       act(() => {
         dispatchComposition("compositionend");
       });
+
       expect(result.current).toBeFalsy();
     });
 
@@ -163,6 +172,7 @@ describe(useIsComposing, () => {
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toBeFalsy();
     });
 
@@ -175,6 +185,7 @@ describe(useIsComposing, () => {
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(r1.current).toBeTruthy();
 
       unmount();
@@ -185,6 +196,7 @@ describe(useIsComposing, () => {
       });
 
       const { result: r2 } = renderHook(() => useIsComposing());
+
       expect(r2.current).toBeFalsy();
     });
 
@@ -205,11 +217,13 @@ describe(useIsComposing, () => {
       act(() => {
         dispatchComposition("compositionstart");
       });
+
       expect(result.current).toBeTruthy();
 
       act(() => {
         dispatchComposition("compositionend");
       });
+
       expect(result.current).toBeFalsy();
 
       unmount();
@@ -236,6 +250,7 @@ describe(useIsComposing, () => {
             new CompositionEvent("compositionstart", { bubbles: true })
           );
         });
+
         expect(capture.current).toBeTruthy();
         expect(bubble.current).toBeTruthy();
 
@@ -244,6 +259,7 @@ describe(useIsComposing, () => {
             new CompositionEvent("compositionend", { bubbles: true })
           );
         });
+
         expect(capture.current).toBeFalsy();
         expect(bubble.current).toBeFalsy();
       } finally {

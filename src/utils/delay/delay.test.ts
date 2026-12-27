@@ -19,10 +19,12 @@ describe(delay, () => {
     })();
 
     await vi.advanceTimersByTimeAsync(99);
+
     expect(onResolved).not.toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(1);
     await pending;
+
     expect(onResolved).toHaveBeenCalledOnce();
   });
 });

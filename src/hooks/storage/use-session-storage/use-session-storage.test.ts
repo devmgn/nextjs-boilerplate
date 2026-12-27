@@ -57,6 +57,7 @@ describe(useSessionStorage, () => {
     const key = uniqueKey();
     sessionMock.setItem(key, "stored");
     const { result } = renderHook(() => useSessionStorage(key));
+
     expect(result.current[0]).toBe("stored");
   });
 

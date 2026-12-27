@@ -6,16 +6,19 @@ describe(useDisclosure, () => {
   describe("initialization", () => {
     it("initializes isOpen to false when the argument is omitted", () => {
       const { result } = renderHook(() => useDisclosure());
+
       expect(result.current.isOpen).toBeFalsy();
     });
 
     it("initializes isOpen to true when initialState is true", () => {
       const { result } = renderHook(() => useDisclosure(true));
+
       expect(result.current.isOpen).toBeTruthy();
     });
 
     it("initializes isOpen to false when initialState is false", () => {
       const { result } = renderHook(() => useDisclosure(false));
+
       expect(result.current.isOpen).toBeFalsy();
     });
   });
@@ -26,6 +29,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.open();
       });
+
       expect(result.current.isOpen).toBeTruthy();
     });
 
@@ -34,6 +38,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.open();
       });
+
       expect(result.current.isOpen).toBeTruthy();
     });
   });
@@ -44,6 +49,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.close();
       });
+
       expect(result.current.isOpen).toBeFalsy();
     });
 
@@ -52,6 +58,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.close();
       });
+
       expect(result.current.isOpen).toBeFalsy();
     });
   });
@@ -62,6 +69,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.toggle();
       });
+
       expect(result.current.isOpen).toBeTruthy();
     });
 
@@ -70,6 +78,7 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.toggle();
       });
+
       expect(result.current.isOpen).toBeFalsy();
     });
   });
@@ -80,18 +89,25 @@ describe(useDisclosure, () => {
       act(() => {
         result.current.open();
       });
+
       expect(result.current.isOpen).toBeTruthy();
+
       act(() => {
         result.current.close();
       });
+
       expect(result.current.isOpen).toBeFalsy();
+
       act(() => {
         result.current.toggle();
       });
+
       expect(result.current.isOpen).toBeTruthy();
+
       act(() => {
         result.current.toggle();
       });
+
       expect(result.current.isOpen).toBeFalsy();
     });
   });
