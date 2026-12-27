@@ -10,38 +10,37 @@ paths:
 
 - **Storybook 11** with `@storybook/nextjs-vite` framework
 - Addons: a11y, docs, vitest
-- MSW integration: `msw-storybook-addon` v3 — `loaders: [mswLoader()]` imported from `msw-storybook-addon/csf3` (CSF 3.0 path)
+- MSW integration: `msw-storybook-addon` v3 — `addonMsw()` in the `addons` of `.storybook/preview.tsx` (NOT `mswLoader` from `msw-storybook-addon/csf3`, which is for CSF 3)
 - a11y test mode: `"todo"` (shown in test UI only)
 - Autodocs enabled via tags: `["autodocs"]`
 
 ## Story Pattern
 
+Stories use CSF 4: `preview.meta()` and `meta.story()`, not `Meta` / `StoryObj` and a default export.
+
 ```typescript
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { ComponentName } from "./component-name";
+import preview from "../../../.storybook/preview"; // relative to the story file
 
-const meta = {
+const meta = preview.meta({
   component: ComponentName,
   args: { onClick: fn() },
-} satisfies Meta<typeof ComponentName>;
+});
 
-export default meta; // default export allowed only in story files
-type Story = StoryObj<typeof ComponentName>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 ```
 
 ## MSW Story Pattern
 
-Register handlers via `beforeEach({ msw })` + `msw.use()`. **Do NOT use `parameters.msw`** — it is deprecated in v3 (still resolved by the csf3 loader, but ignored entirely if the project moves to CSF Next).
+Register handlers via `beforeEach({ msw })` + `msw.use()`. **Do NOT use `parameters.msw`** — it is ignored in CSF 4.
 
-`msw` is the `SetupWorker` instance. Its type comes from the `msw-storybook-addon/types` entry listed in `tsconfig.json` `compilerOptions.types` — without it `msw` degrades to `any`.
+`msw` is the `SetupWorker` instance. Its type reaches every story through the `preview` import.
 
 Set `inline: false` when stories for the same endpoint return different responses (required for Docs page MSW isolation — the worker is a singleton, so simultaneously inlined stories clobber each other's handlers).
 
 ```typescript
-const meta = {
+const meta = preview.meta({
   component: ArticleList,
   parameters: {
     docs: { story: { inline: false } },
@@ -49,9 +48,9 @@ const meta = {
   beforeEach({ msw }) {
     msw.use(createFixtureHandler(fixtures)); // see mocks.md
   },
-} satisfies Meta<typeof ArticleList>;
+});
 
-export const ServerError: Story = {
+export const ServerError = meta.story({
   beforeEach({ msw }) {
     msw.use(
       createFixtureHandler(
@@ -61,10 +60,10 @@ export const ServerError: Story = {
       )
     );
   },
-};
+});
 ```
 
-Execution order is `loaders` → `beforeEach` (project → meta → story), and the worker is reset at the start of each loader run. So a story's `msw.use()` always overrides the meta-level handlers.
+`beforeEach` runs in the order addons → project → meta → story, and the addon resets the worker during cleanup after each story. So a story's `msw.use()` always overrides the meta-level handlers.
 
 A story without a `play` function passes even if it renders the wrong data, so assert on the rendered result. Scope queries to the component (e.g. `within(canvas.getByRole("list", { name: "Articles" }))`): toasts from earlier stories stay in the DOM.
 
@@ -82,5 +81,6 @@ Agents work with Storybook through the official Storybook skills in `.claude/ski
 
 ## Key Points
 
-- Import types from `@storybook/nextjs-vite` (NOT `@storybook/react`)
+- Import `definePreview` from `@storybook/nextjs-vite` and `defineMain` from `@storybook/nextjs-vite/node` (NOT `@storybook/react`)
+- An addon that provides annotations (a11y, docs, msw) goes in `addons` of both `main.ts` and `preview.tsx`
 - Import test utils from `storybook/test` (NOT `@storybook/testing-library`)
