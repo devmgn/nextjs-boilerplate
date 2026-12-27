@@ -30,9 +30,11 @@ describe("compositionStore", () => {
       const unsubscribe = store.subscribe(() => {});
 
       dispatchComposition("compositionstart");
+
       expect(store.getSnapshot()).toBeTruthy();
 
       dispatchComposition("compositionend");
+
       expect(store.getSnapshot()).toBeFalsy();
 
       unsubscribe();
@@ -43,9 +45,11 @@ describe("compositionStore", () => {
       const unsubscribe = store.subscribe(listener);
 
       dispatchComposition("compositionstart");
+
       expect(listener).toHaveBeenCalledOnce();
 
       dispatchComposition("compositionend");
+
       expect(listener).toHaveBeenCalledTimes(2);
 
       unsubscribe();
@@ -57,6 +61,7 @@ describe("compositionStore", () => {
       unsubscribe();
 
       dispatchComposition("compositionstart");
+
       expect(listener).not.toHaveBeenCalled();
     });
 
@@ -103,9 +108,11 @@ describe("compositionStore", () => {
       const u2 = store.subscribe(() => {});
 
       u1();
+
       expect(removeSpy).not.toHaveBeenCalled();
 
       u2();
+
       expect(removeSpy).toHaveBeenCalledWith(
         "compositionstart",
         expect.any(Function),
@@ -176,6 +183,7 @@ describe("compositionStore", () => {
       // compositionend was missed while unsubscribed.
       const u1 = store.subscribe(() => {});
       dispatchComposition("compositionstart");
+
       expect(store.getSnapshot()).toBeTruthy();
 
       u1();
@@ -183,6 +191,7 @@ describe("compositionStore", () => {
       dispatchComposition("compositionend");
 
       const u2 = store.subscribe(() => {});
+
       expect(store.getSnapshot()).toBeFalsy();
 
       u2();
@@ -288,14 +297,17 @@ describe("compositionStore", () => {
 
       // The first unsubscribe does not remove the document listeners
       u1();
+
       expect(removeSpy).not.toHaveBeenCalled();
 
       // The second session is still active, so events arrive
       dispatchComposition("compositionstart");
+
       expect(listener).toHaveBeenCalledOnce();
 
       // The last unsubscribe removes the document listeners
       u2();
+
       expect(removeSpy).toHaveBeenCalledWith(
         "compositionstart",
         expect.any(Function),

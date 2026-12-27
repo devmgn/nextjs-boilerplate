@@ -12,6 +12,7 @@ describe(createListenerSet, () => {
       const unsubscribe = set.subscribe(listener);
 
       set.notify();
+
       expect(listener).toHaveBeenCalledOnce();
 
       unsubscribe();
@@ -32,6 +33,7 @@ describe(createListenerSet, () => {
       set.notify();
 
       expect(order).toStrictEqual([1, 2]);
+
       u1();
       u2();
     });
@@ -43,10 +45,12 @@ describe(createListenerSet, () => {
       const u2 = set.subscribe(listener);
 
       set.notify();
+
       expect(listener).toHaveBeenCalledTimes(2);
 
       u1();
       set.notify();
+
       expect(listener).toHaveBeenCalledTimes(3);
 
       u2();
@@ -66,6 +70,7 @@ describe(createListenerSet, () => {
       set.notify();
 
       expect(l2).toHaveBeenCalledOnce();
+
       u1();
     });
 
@@ -80,9 +85,11 @@ describe(createListenerSet, () => {
       });
 
       set.notify();
+
       expect(late).not.toHaveBeenCalled();
 
       set.notify();
+
       expect(late).toHaveBeenCalledOnce();
 
       uEarly();
@@ -108,6 +115,7 @@ describe(createListenerSet, () => {
         "myStore listener threw:",
         error
       );
+
       u1();
       u2();
     });
@@ -120,6 +128,7 @@ describe(createListenerSet, () => {
       set.subscribe(listener)();
 
       set.notify();
+
       expect(listener).not.toHaveBeenCalled();
     });
 
@@ -133,7 +142,9 @@ describe(createListenerSet, () => {
       u1();
 
       set.notify();
+
       expect(listener).toHaveBeenCalledOnce();
+
       u2();
     });
   });
@@ -145,12 +156,15 @@ describe(createListenerSet, () => {
 
       const u1 = set.subscribe(noop);
       const u2 = set.subscribe(noop);
+
       expect(onFirstSubscribe).toHaveBeenCalledOnce();
 
       u1();
       u2();
       const u3 = set.subscribe(noop);
+
       expect(onFirstSubscribe).toHaveBeenCalledTimes(2);
+
       u3();
     });
 
@@ -161,9 +175,11 @@ describe(createListenerSet, () => {
       const u2 = set.subscribe(noop);
 
       u1();
+
       expect(onLastUnsubscribe).not.toHaveBeenCalled();
 
       u2();
+
       expect(onLastUnsubscribe).toHaveBeenCalledOnce();
     });
 
@@ -189,6 +205,7 @@ describe(createListenerSet, () => {
     a.notify();
 
     expect(listenerB).not.toHaveBeenCalled();
+
     uA();
     uB();
   });

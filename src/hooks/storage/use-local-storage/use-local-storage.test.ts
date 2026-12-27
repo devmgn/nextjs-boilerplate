@@ -41,6 +41,7 @@ describe(useLocalStorage, () => {
     it("returns null when unset", () => {
       const key = uniqueKey();
       const { result } = renderHook(() => useLocalStorage(key));
+
       expect(result.current[0]).toBeNull();
     });
 
@@ -48,6 +49,7 @@ describe(useLocalStorage, () => {
       const key = uniqueKey();
       mockStorage.setItem(key, "stored");
       const { result } = renderHook(() => useLocalStorage(key));
+
       expect(result.current[0]).toBe("stored");
     });
 
@@ -98,6 +100,7 @@ describe(useLocalStorage, () => {
       act(() => {
         result.current[1]("stored");
       });
+
       expect(result.current[0]).toBe("stored");
 
       act(() => {
@@ -117,6 +120,7 @@ describe(useLocalStorage, () => {
       });
 
       const { result } = renderHook(() => useLocalStorage(key));
+
       expect(result.current[0]).toBeNull();
     });
 
@@ -165,6 +169,7 @@ describe(useLocalStorage, () => {
       act(() => {
         result.current[1]("stored");
       });
+
       expect(result.current[0]).toBe("stored");
 
       act(() => {

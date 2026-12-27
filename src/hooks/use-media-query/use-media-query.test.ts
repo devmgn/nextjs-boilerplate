@@ -57,32 +57,38 @@ describe(useMediaQuery, () => {
 
   it("returns false when the query does not match", () => {
     const { result } = renderHook(() => useMediaQuery(QUERY));
+
     expect(result.current).toBeFalsy();
   });
 
   it("returns true when the query matches", () => {
     mockMql.matches = true;
     const { result } = renderHook(() => useMediaQuery(QUERY));
+
     expect(result.current).toBeTruthy();
   });
 
   it("passes the query string to matchMedia", () => {
     renderHook(() => useMediaQuery(QUERY));
+
     expect(matchMediaSpy).toHaveBeenCalledWith(QUERY);
   });
 
   it("updates the value when the media query changes", () => {
     const { result } = renderHook(() => useMediaQuery(QUERY));
+
     expect(result.current).toBeFalsy();
 
     act(() => {
       mockMql.fire(true);
     });
+
     expect(result.current).toBeTruthy();
 
     act(() => {
       mockMql.fire(false);
     });
+
     expect(result.current).toBeFalsy();
   });
 
@@ -93,6 +99,7 @@ describe(useMediaQuery, () => {
     act(() => {
       mockMql.fire(true);
     });
+
     expect(onChange).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ matches: true })
     );
@@ -127,9 +134,11 @@ describe(useMediaQuery, () => {
 
   it("removes the event listener on unmount", () => {
     const { unmount } = renderHook(() => useMediaQuery(QUERY));
+
     expect(mockMql.hasListener).toBeTruthy();
 
     unmount();
+
     expect(mockMql.hasListener).toBeFalsy();
   });
 });

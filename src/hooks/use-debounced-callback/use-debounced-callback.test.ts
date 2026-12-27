@@ -5,6 +5,7 @@ import { useDebouncedCallback } from "./use-debounced-callback";
 
 describe(useDebouncedCallback, () => {
   beforeEach(() => vi.useFakeTimers());
+
   afterEach(() => vi.useRealTimers());
 
   it("delays the callback by the given time", () => {
@@ -17,12 +18,14 @@ describe(useDebouncedCallback, () => {
       result.current();
       result.current();
     });
+
     expect(callback).not.toHaveBeenCalled();
 
     // Runs after 500ms (only the last of multiple calls)
     act(() => {
       vi.advanceTimersByTime(500);
     });
+
     expect(callback).toHaveBeenCalledOnce();
   });
 
@@ -36,12 +39,14 @@ describe(useDebouncedCallback, () => {
       // flush runs it immediately
       result.current.flush();
     });
+
     expect(callback).toHaveBeenCalledOnce();
 
     // Not called again when timers advance afterwards
     act(() => {
       vi.advanceTimersByTime(500);
     });
+
     expect(callback).toHaveBeenCalledOnce();
   });
 
@@ -75,6 +80,7 @@ describe(useDebouncedCallback, () => {
     act(() => {
       vi.advanceTimersByTime(500);
     });
+
     expect(callback).not.toHaveBeenCalled();
   });
 
@@ -113,6 +119,7 @@ describe(useDebouncedCallback, () => {
     act(() => {
       vi.advanceTimersByTime(500);
     });
+
     expect(callback).not.toHaveBeenCalled();
 
     // Works with the new wait (1000ms)
@@ -122,6 +129,7 @@ describe(useDebouncedCallback, () => {
     act(() => {
       vi.advanceTimersByTime(1000);
     });
+
     expect(callback).toHaveBeenCalledOnce();
   });
 
@@ -135,6 +143,7 @@ describe(useDebouncedCallback, () => {
 
     const prev = result.current;
     rerender({ wait: 500 });
+
     expect(result.current).toBe(prev);
   });
 

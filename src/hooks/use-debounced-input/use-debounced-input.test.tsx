@@ -24,6 +24,7 @@ function Probe({
 
 describe(useDebouncedInput, () => {
   beforeEach(() => vi.useFakeTimers());
+
   afterEach(() => vi.useRealTimers());
 
   it("debounces the input value and passes it to onValue", () => {
@@ -31,11 +32,13 @@ describe(useDebouncedInput, () => {
     const { getByTestId } = render(<Probe onValue={onValue} wait={300} />);
 
     fireEvent.change(getByTestId("input"), { target: { value: "a" } });
+
     expect(onValue).not.toHaveBeenCalled();
 
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("a");
   });
 
@@ -51,6 +54,7 @@ describe(useDebouncedInput, () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("abc");
   });
 
@@ -65,6 +69,7 @@ describe(useDebouncedInput, () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).not.toHaveBeenCalled();
   });
 
@@ -88,12 +93,14 @@ describe(useDebouncedInput, () => {
 
     fireEvent.compositionStart(input);
     fireEvent.compositionEnd(input, { target: { value: "猫" } });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("猫");
 
     fireEvent.change(input, { target: { value: "猫です" } });
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).toHaveBeenCalledTimes(2);
     expect(onValue).toHaveBeenNthCalledWith(2, "猫です");
   });
@@ -112,6 +119,7 @@ describe(useDebouncedInput, () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("a");
   });
 
@@ -128,6 +136,7 @@ describe(useDebouncedInput, () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("multi\nline");
   });
 
@@ -145,12 +154,14 @@ describe(useDebouncedInput, () => {
     act(() => {
       vi.advanceTimersByTime(300);
     });
+
     expect(onValue).not.toHaveBeenCalled();
 
     fireEvent.change(getByTestId("input"), { target: { value: "b" } });
     act(() => {
       vi.advanceTimersByTime(500);
     });
+
     expect(onValue).toHaveBeenCalledExactlyOnceWith("b");
   });
 });

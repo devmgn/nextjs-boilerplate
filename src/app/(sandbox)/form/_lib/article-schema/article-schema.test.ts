@@ -39,6 +39,7 @@ describe("articleSchema + zodResolver", () => {
 
   it("returns values and empty errors for valid input", async () => {
     const result = await resolver(valid, undefined, ctx);
+
     expect(result.values).toStrictEqual(valid);
     expect(result.errors).toStrictEqual({});
   });

@@ -22,11 +22,13 @@ describe("getQueryClient", () => {
 
     it("returns a QueryClient instance", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient()).toBeInstanceOf(QueryClient);
     });
 
     it("returns a new instance on each call", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient()).not.toBe(getQueryClient());
     });
 
@@ -45,6 +47,7 @@ describe("getQueryClient", () => {
 
     it("applies the configured staleTime", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient().getDefaultOptions().queries?.staleTime).toBe(
         createQueryClientConfig().defaultOptions.queries.staleTime
       );
@@ -58,16 +61,19 @@ describe("getQueryClient", () => {
 
     it("returns a QueryClient instance", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient()).toBeInstanceOf(QueryClient);
     });
 
     it("returns the same instance across calls", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient()).toBe(getQueryClient());
     });
 
     it("applies the configured staleTime", async () => {
       const { getQueryClient } = await import("./get-query-client");
+
       expect(getQueryClient().getDefaultOptions().queries?.staleTime).toBe(
         createQueryClientConfig().defaultOptions.queries.staleTime
       );

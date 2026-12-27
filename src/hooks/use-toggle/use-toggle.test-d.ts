@@ -11,23 +11,27 @@ type Theme = "light" | "dark" | "system";
 
 function useNoArg() {
   const [value, toggle] = useToggle();
+
   expectTypeOf(value).toEqualTypeOf<boolean>();
   expectTypeOf(toggle).parameter(0).toEqualTypeOf<boolean | undefined>();
 }
 
 function useBooleanArg() {
   const [value] = useToggle(true);
+
   expectTypeOf(value).toEqualTypeOf<boolean>();
 }
 
 function useArrayArg() {
   const [value, toggle] = useToggle(["light", "dark", "system"]);
+
   expectTypeOf(value).toEqualTypeOf<Theme>();
   expectTypeOf(toggle).parameter(0).toEqualTypeOf<Theme | undefined>();
 }
 
 function useArrayWithInitial() {
   const [value] = useToggle(["light", "dark", "system"], "dark");
+
   expectTypeOf(value).toEqualTypeOf<Theme>();
 }
 

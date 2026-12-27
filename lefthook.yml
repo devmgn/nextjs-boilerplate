@@ -11,7 +11,7 @@ pre-commit:
         fi
     - name: ultracite
       glob: "*.{js,jsx,ts,tsx,json,jsonc,css,md,mdx,yml,yaml,toml}"
-      run: pnpm ultracite fix --no-error-on-unmatched-pattern {staged_files}
+      run: pnpm ultracite fix {staged_files}
       stage_fixed: true
     - name: test
       glob: "*.{ts,tsx}"

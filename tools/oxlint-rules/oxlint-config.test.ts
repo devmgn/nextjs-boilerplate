@@ -184,6 +184,7 @@ describe("oxlint config ↔ plugin consistency (forward drift detection)", () =>
     "every public rule of %s is configured or allowlisted",
     async (prefix, specifier) => {
       const ruleNames = await loadPluginRules(specifier);
+
       // Prevent an import-shape regression from yielding an empty array and silently passing.
       expect(
         ruleNames.length,
@@ -191,6 +192,7 @@ describe("oxlint config ↔ plugin consistency (forward drift detection)", () =>
       ).toBeGreaterThan(0);
 
       const untriaged = untriagedRules(prefix, ruleNames, configured);
+
       expect(
         untriaged,
         `Untriaged new rules (add to config or allowlist): ${untriaged.join(", ")}`

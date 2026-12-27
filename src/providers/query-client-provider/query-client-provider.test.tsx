@@ -14,6 +14,7 @@ describe(QueryClientProvider, () => {
         <span data-testid="child">hello</span>
       </QueryClientProvider>
     );
+
     expect(screen.getByTestId("child")).toHaveTextContent("hello");
   });
 

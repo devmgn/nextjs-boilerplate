@@ -68,6 +68,7 @@ describe("webStorageStore", () => {
             throw new Error("unavailable");
           },
         });
+
         expect(read(uniqueKey())).toBeNull();
       });
     });
@@ -76,6 +77,7 @@ describe("webStorageStore", () => {
       it("reads back the written value", () => {
         const key = uniqueKey();
         write(key, "hello");
+
         expect(read(key)).toBe("hello");
       });
 
@@ -90,6 +92,7 @@ describe("webStorageStore", () => {
             throw new DOMException("quota", "QuotaExceededError");
           },
         });
+
         expect(write(uniqueKey(), "hello")).toBeFalsy();
         expect(warnSpy).toHaveBeenCalledOnce();
       });
@@ -108,6 +111,7 @@ describe("webStorageStore", () => {
         write(key, "x");
 
         expect(listener).not.toHaveBeenCalled();
+
         unsubscribe();
       });
     });
@@ -117,6 +121,7 @@ describe("webStorageStore", () => {
         const key = uniqueKey();
         write(key, "hello");
         remove(key);
+
         expect(read(key)).toBeNull();
       });
 
@@ -131,6 +136,7 @@ describe("webStorageStore", () => {
             throw new Error("unavailable");
           },
         });
+
         expect(remove(uniqueKey())).toBeFalsy();
       });
 
@@ -148,6 +154,7 @@ describe("webStorageStore", () => {
         remove(key);
 
         expect(listener).not.toHaveBeenCalled();
+
         unsubscribe();
       });
     });
@@ -177,6 +184,7 @@ describe("webStorageStore", () => {
 
         expect(l1).toHaveBeenCalledOnce();
         expect(l2).toHaveBeenCalledOnce();
+
         u1();
         u2();
       });
@@ -212,6 +220,7 @@ describe("webStorageStore", () => {
         write(key, "hello");
 
         expect(listener).toHaveBeenCalledOnce();
+
         unsubscribe();
       });
 
@@ -224,6 +233,7 @@ describe("webStorageStore", () => {
         remove(key);
 
         expect(listener).toHaveBeenCalledOnce();
+
         unsubscribe();
       });
 
@@ -246,6 +256,7 @@ describe("webStorageStore", () => {
         write(uniqueKey(), "hello");
 
         expect(listener).not.toHaveBeenCalled();
+
         unsubscribe();
       });
 
@@ -265,6 +276,7 @@ describe("webStorageStore", () => {
 
         expect(bad).toHaveBeenCalledOnce();
         expect(good).toHaveBeenCalledOnce();
+
         u1();
         u2();
       });
@@ -286,6 +298,7 @@ describe("webStorageStore", () => {
 
         expect(bad).toHaveBeenCalledOnce();
         expect(good).toHaveBeenCalledOnce();
+
         u1();
         u2();
       });
@@ -299,6 +312,7 @@ describe("webStorageStore", () => {
         write(key, "x");
 
         expect(listener).toHaveBeenCalledOnce();
+
         u1();
         u2();
       });
@@ -318,6 +332,7 @@ describe("webStorageStore", () => {
 
         expect(firstListener).toHaveBeenCalledOnce();
         expect(lateListener).not.toHaveBeenCalled();
+
         u1();
         lateUnsubscribe?.();
       });
@@ -341,6 +356,7 @@ describe("webStorageStore", () => {
 
         expect(l1).toHaveBeenCalledOnce();
         expect(l2).toHaveBeenCalledOnce();
+
         u1();
         u2();
       });
@@ -358,6 +374,7 @@ describe("webStorageStore", () => {
 
         expect(l1).not.toHaveBeenCalled();
         expect(l2).toHaveBeenCalledOnce();
+
         u2();
       });
     });
@@ -378,6 +395,7 @@ describe("webStorageStore", () => {
       dispatchLocalStorageEvent({ key, newValue: "from-other-tab" });
 
       expect(listener).toHaveBeenCalledOnce();
+
       unsubscribe();
     });
 
@@ -389,6 +407,7 @@ describe("webStorageStore", () => {
       dispatchLocalStorageEvent({ key: "other-key", newValue: "x" });
 
       expect(listener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
 
@@ -400,6 +419,7 @@ describe("webStorageStore", () => {
       dispatchLocalStorageEvent({ key: null, newValue: null });
 
       expect(listener).toHaveBeenCalledOnce();
+
       unsubscribe();
     });
 
@@ -412,6 +432,7 @@ describe("webStorageStore", () => {
       dispatchLocalStorageEvent({ key, newValue: "x" });
 
       expect(listener).toHaveBeenCalledOnce();
+
       u1();
       u2();
     });
@@ -441,6 +462,7 @@ describe("webStorageStore", () => {
       );
 
       expect(listener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
   });
@@ -458,6 +480,7 @@ describe("webStorageStore", () => {
       window.dispatchEvent(new StorageEvent("storage", { key, newValue: "x" }));
 
       expect(listener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
   });
@@ -476,6 +499,7 @@ describe("webStorageStore", () => {
       localStorageStore.write(key, "x");
 
       expect(sessionListener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
 
@@ -487,6 +511,7 @@ describe("webStorageStore", () => {
       sessionStorageStore.write(key, "x");
 
       expect(localListener).not.toHaveBeenCalled();
+
       unsubscribe();
     });
 
@@ -537,6 +562,7 @@ describe("webStorageStore", () => {
       expect(l1).toHaveBeenCalledOnce();
       expect(l2).toHaveBeenCalledOnce();
       expect(l3).toHaveBeenCalledOnce();
+
       u1();
       u2();
       u3();
