@@ -2,7 +2,7 @@
 
 ## React, Vue, Svelte, and Solid Query
 
-`react-query`, `vue-query`, `svelte-query`, and `solid-query` share `override.query` and accept `httpClient: 'fetch'` (default) or `'axios'`:
+`react-query`, `vue-query`, `svelte-query`, and `solid-query` share `override.query` and accept `httpClient: 'fetch'` (default), `'axios'` or `'ky'`:
 
 ```ts
 import { defineConfig } from 'orval';
@@ -60,7 +60,7 @@ export const getShowPetByIdQueryKey = (petId: string) => [`/pets/${petId}`];
 
 ## Pinia Colada (Vue 3)
 
-Generate `@pinia/colada` query and mutation composables for Vue 3 (`httpClient: 'fetch' | 'axios'`):
+Generate `@pinia/colada` query and mutation composables for Vue 3 (`httpClient: 'fetch' | 'axios' | 'ky'`):
 
 ```ts
 import { defineConfig } from 'orval';
@@ -78,6 +78,8 @@ export default defineConfig({
   },
 });
 ```
+
+`override.query.useInfinite` with `useInfiniteQueryParam: 'cursor'` also generates `use<Operation>Infinite` for GET operations that declare that query parameter and have a non-streaming response. `query.initialPageParam` and `query.getNextPageParam` are required when calling it. `initialPageParam` is not part of the key: to start at a given cursor, pass it in the params (`{ cursor }`) with `initialPageParam: undefined`.
 
 ## SWR
 
